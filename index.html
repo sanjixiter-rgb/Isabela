@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Isabela</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            /* Gradiente de fundo líquido rosa e purpurinado sutil */
+            background: linear-gradient(135deg, #ffeef2 0%, #ffd1dc 40%, #ffbccc 100%);
+            background-attachment: fixed;
+            color: #3d262a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- ANIMAÇÃO DOS CORAÇÕES LÍQUIDOS --- */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            background-color: rgba(255, 92, 141, 0.25);
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            transform: rotate(-45deg);
+            animation: floatAndSway 12s infinite ease-in-out;
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+        .heart::before { top: -9px; left: 0; }
+        .heart::after { top: 0; left: 9px; }
+
+        /* Ajustes de tempo e ritmo dos corações */
+        .heart:nth-child(1) { left: 12%; animation-duration: 9s; animation-delay: 0s; width: 14px; height: 14px; }
+        .heart:nth-child(2) { left: 30%; animation-duration: 14s; animation-delay: 2s; width: 22px; height: 22px; }
+        .heart:nth-child(3) { left: 55%; animation-duration: 10s; animation-delay: 5s; width: 12px; height: 12px; }
+        .heart:nth-child(4) { left: 78%; animation-duration: 13s; animation-delay: 1s; width: 26px; height: 26px; }
+        .heart:nth-child(5) { left: 90%; animation-duration: 11s; animation-delay: 7s; width: 16px; height: 16px; }
+
+        @keyframes floatAndSway {
+            0% {
+                transform: translateY(0) rotate(-45deg) translateX(0) scale(0.6);
+                opacity: 0;
+            }
+            15% { opacity: 1; }
+            50% { transform: translateY(-50vh) rotate(-45deg) translateX(25px) scale(1); }
+            85% { opacity: 1; }
+            100% {
+                transform: translateY(-115vh) rotate(-45deg) translateX(-20px) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* --- INTERFACE PRINCIPAL --- */
+        .container {
+            max-width: 470px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        /* Efeito Avançado de Liquid Glass (Efeito Acrílico Emoldurado) */
+        .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.55) 100%);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 55px 40px;
+            border-radius: 32px;
+            
+            /* Bordas e reflexos em alta definição */
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 25px 50px rgba(226, 122, 153, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9),
+                inset 0 -10px 30px rgba(255, 255, 255, 0.3);
+            
+            position: relative;
+            
+            /* Entrada triunfal do bloco */
+            opacity: 0;
+            transform: scale(0.96) translateY(20px);
+            animation: cardEntrance 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Título com animação suave de revelação e nitidez */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: #2b1418;
+            margin-bottom: 30px;
+            opacity: 0;
+            filter: blur(5px);
+            animation: textReveal 1s 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* --- ANIMAÇÕES DE TEXTO SUCESSIVAS (RITMO PROFISSIONAL) --- */
+        .content p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #4f3539;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        /* Delays calculados para cada parágrafo simular uma carta sendo lida em tempo real */
+        .content p:nth-child(1) {
+            animation: textRevealStep 1.2s 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .content p:nth-child(2) {
+            animation: textRevealStep 1.2s 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .content p:nth-child(3) {
+            animation: textRevealStep 1.2s 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Destaque tipo marca-texto integrado na cor favorita dela */
+        .highlight {
+            font-weight: 600;
+            background: linear-gradient(180deg, rgba(255,255,255,0) 62%, #ffbccc 62%);
+            padding: 0 4px;
+            color: #1a060a;
+        }
+
+        /* Área de Dedicação profissional */
+        .dedication {
+            margin-top: 45px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 182, 193, 0.5);
+            opacity: 0;
+            animation: textReveal 1s 3.0s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .dedication-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ba7682;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* Botão Líquido Pulsante Metamórfico */
+        .music-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #ff6097 0%, #ff2a70 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(255, 42, 112, 0.35);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fluidPulse 3s infinite ease-in-out;
+        }
+
+        .music-link:hover, .music-link:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(255, 42, 112, 0.5);
+        }
+
+        .music-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Assinatura */
+        .footer {
+            margin-top: 45px;
+            font-size: 0.95rem;
+            color: #9c6c74;
+            opacity: 0;
+            animation: textReveal 1s 3.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .footer .name {
+            font-weight: 600;
+            color: #2b1418;
+            margin-top: 6px;
+            font-size: 1.1rem;
+            letter-spacing: -0.3px;
+        }
+
+        /* --- ESPECIFICAÇÕES DE ANIMAÇÕES CSS --- */
+        @keyframes cardEntrance {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes textReveal {
+            to {
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        @keyframes textRevealStep {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fluidPulse {
+            0% { border-radius: 50px; transform: scale(1); }
+            50% { border-radius: 45px 55px 45px 55px; transform: scale(1.03); }
+            100% { border-radius: 50px; transform: scale(1); }
+        }
+
+        /* Perfeito em qualquer proporção de tela de smartphone */
+        @media (max-width: 480px) {
+            .card {
+                padding: 45px 28px;
+                border-radius: 28px;
+            }
+            h1 { font-size: 1.8rem; }
+            .content p { font-size: 1rem; line-height: 1.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            
+            <h1>Oi, Isabela.</h1>
+            
+            <div class="content">
+                <p>Eu queria muito que você soubesse o quanto você é especial para mim. De verdade. Hoje, você é a garota que <span class="highlight">mais me faz feliz</span>.</p>
+                
+                <p>Às vezes me pego olhando para o celular, esperando uma mensagem sua chegar, porque conversar com você muda completamente o rumo do meu dia. É engraçado, mas agora toda vez que eu olho para a cor rosa, lembro de você na hora. Na verdade, a maioria das coisas no meu dia acaba me trazendo o seu pensamento.</p>
+                
+                <p>Não há nenhum motivo específico para eu ter criado essa página, só fiz isso aqui para você ler e ter a absoluta certeza de que você é incrivelmente especial para mim.</p>
+            </div>
+            
+            <div class="dedication">
+                <div class="dedication-title">DEDICATE:</div>
+                <a href="https://youtu.be/1w7OgIMMRc4?is=DhNq3Ub2b-EV3mMt" target="_blank" class="music-link">
+                    <span class="music-icon">🎵</span> Ouvir a música
+                </a>
+            </div>
+
+            <div class="footer">
+                <p>Com carinho,</p>
+                <p class="name">Jorge</p>
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>
